@@ -1,0 +1,20 @@
+const http = require("http");
+
+// Create server
+const server = http.createServer((req, res) => {
+  if (req.url === "/") {
+    res.writeHead(200, { "Content-Type": "text/plain" });
+    res.end("Hello, welcome to my Node.js server!");
+  } else if (req.url === "/about") {
+    res.writeHead(200, { "Content-Type": "text/plain" });
+    res.end("My name is Heemah, and I am learning Node.js!");
+  } else {
+    res.writeHead(404, { "Content-Type": "text/plain" });
+    res.end("Route not found");
+  }
+});
+
+// Run server on port 8000
+server.listen(8000, () => {
+  console.log("Server is running on http://localhost:8000");
+});
